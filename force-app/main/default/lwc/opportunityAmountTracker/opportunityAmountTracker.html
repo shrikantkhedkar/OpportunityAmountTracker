@@ -1,0 +1,143 @@
+<template>
+    <lightning-card title="Opportunity Amount Tracker" icon-name="standard:opportunity">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Search Panel -->
+            <div class="slds-grid slds-gutters slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_8-of-12 slds-is-relative">
+                    <lightning-input
+                        label="Opportunity Name"
+                        value={searchName}
+                        placeholder="Type opportunity name..."
+                        onchange={handleSearchNameChange}>
+                    </lightning-input>
+
+                    <!-- Auto-suggest dropdown -->
+                    <template lwc:if={showSuggestions}>
+                        <div class="suggestion-box slds-box slds-p-around_none">
+                            <template for:each={suggestions} for:item="opp">
+                                <div key={opp.Id}
+                                     class="suggestion-item slds-p-around_x-small"
+                                     data-id={opp.Id}
+                                     onclick={handlePickSuggestion}>
+                                    {opp.Name}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+                <div class="slds-col slds-size_4-of-12">
+                    <lightning-button
+                        label="Select"
+                        variant="brand"
+                        onclick={handleSelect}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+            </template>
+
+            <!-- Selected Opportunity Details Box -->
+            <template lwc:if={selectedOpp}>
+                <div class="slds-m-top_large slds-box">
+
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                        {selectedOpp.Name}
+                    </h2>
+
+                    <!-- Amount 1 -->
+                    <div class="slds-grid slds-gutters slds-grid_vertical-align-center slds-m-bottom_small">
+                        <div class="slds-col slds-size_8-of-12">
+                            <lightning-input
+                                type="number"
+                                label="Amount 1"
+                                data-field="Amount_1__c"
+                                value={selectedOpp.Amount_1__c}
+                                step="0.01"
+                                onchange={handleAmountChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12 slds-text-align_center slds-p-top_large">
+                            <template lwc:if={showAmount1Arrow}>
+                                <lightning-icon
+                                    icon-name={amount1Icon}
+                                    variant={amount1Variant}
+                                    size="medium"
+                                    alternative-text="Amount 1 indicator">
+                                </lightning-icon>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Amount 2 -->
+                    <div class="slds-grid slds-gutters slds-grid_vertical-align-center slds-m-bottom_small">
+                        <div class="slds-col slds-size_8-of-12">
+                            <lightning-input
+                                type="number"
+                                label="Amount 2"
+                                data-field="Amount_2__c"
+                                value={selectedOpp.Amount_2__c}
+                                step="0.01"
+                                onchange={handleAmountChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12 slds-text-align_center slds-p-top_large">
+                            <template lwc:if={showAmount2Arrow}>
+                                <lightning-icon
+                                    icon-name={amount2Icon}
+                                    variant={amount2Variant}
+                                    size="medium"
+                                    alternative-text="Amount 2 indicator">
+                                </lightning-icon>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Amount 3 -->
+                    <div class="slds-grid slds-gutters slds-grid_vertical-align-center slds-m-bottom_medium">
+                        <div class="slds-col slds-size_8-of-12">
+                            <lightning-input
+                                type="number"
+                                label="Amount 3"
+                                data-field="Amount_3__c"
+                                value={selectedOpp.Amount_3__c}
+                                step="0.01"
+                                onchange={handleAmountChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12 slds-text-align_center slds-p-top_large">
+                            <template lwc:if={showAmount3Arrow}>
+                                <lightning-icon
+                                    icon-name={amount3Icon}
+                                    variant={amount3Variant}
+                                    size="medium"
+                                    alternative-text="Amount 3 indicator">
+                                </lightning-icon>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Save"
+                            variant="brand"
+                            onclick={handleSave}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button
+                            label="Refresh"
+                            variant="neutral"
+                            onclick={handleRefresh}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
